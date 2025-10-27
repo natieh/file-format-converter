@@ -3,11 +3,12 @@ import json
 import os
 import glob
 
-
 def get_column_names(table_schema):
     columns = sorted(table_schema, key=lambda x: x["column_position"])
-    return [col["column_name"] for col in columns]
-
+    return [
+        col["column_name"]
+        for col in columns
+    ]
 
 def to_json(output_root_path, table_name, df, file_name):
     os.makedirs(f"{output_root_path}/{table_name}", exist_ok=True)
