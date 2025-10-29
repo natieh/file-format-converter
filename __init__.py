@@ -20,6 +20,9 @@ def to_json(output_root_path, table_name, df, file_name):
 
 def process_table_files(table_name, source_path, output_path, table_schema):
     csv_files = glob.glob(f"{source_path}/{table_name}/part-*")
+    if not csv_files:
+        print(f"No CSV files found for table {table_name} in path {source_path}/{table_name}, skipping...")
+        return
     for file in csv_files:
         columns = get_column_names(table_schema)
         df = pd.read_csv(file, header=None, names=columns)
